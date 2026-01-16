@@ -1,0 +1,49 @@
+{% extends 'main/base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center">
+    <h1>Welcome to Internee.pk</h1>
+    <p class="lead">Kickstart your career with hands-on internship experience</p>
+    <a href="{% url 'internships' %}" class="btn btn-light btn-lg mt-3">Browse Internships</a>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 text-center">
+        <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Real Projects</h3>
+        <p>Work on real-world projects that matter.</p>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+        <h3>Mentorship</h3>
+        <p>Get guidance from industry experts.</p>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+        <h3>Certification</h3>
+        <p>Earn a certificate upon successful completion.</p>
+    </div>
+</div>
+
+<h2 class="text-center mb-4">Featured Internships</h2>
+<div class="row">
+    {% for internship in featured_internships %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 internship-card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ internship.title }}</h5>
+                    <span class="badge bg-success">{{ internship.get_category_display }}</span>
+                    <p class="card-text">{{ internship.description|truncatewords:20 }}</p>
+                    <p class="text-muted"><i class="far fa-clock me-1"></i> {{ internship.duration }}</p>
+                    <a href="{% url 'internship_detail' internship.pk %}" class="btn btn-outline-success">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12 text-center">
+            <p>No internships available at the moment.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

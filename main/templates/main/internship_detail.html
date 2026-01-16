@@ -1,0 +1,53 @@
+{% extends 'main/base.html' %}
+{% block title %}{{ internship.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h1 class="card-title">{{ internship.title }}</h1>
+                <div class="mb-3">
+                    <span class="badge bg-primary">{{ internship.get_category_display }}</span>
+                    <span class="badge bg-warning text-dark">{{ internship.get_level_display }}</span>
+                    <span class="badge bg-info text-dark">{{ internship.duration }}</span>
+                </div>
+                
+                <h5>Description</h5>
+                <p>{{ internship.description }}</p>
+                
+                <h5 class="mt-4">Requirements</h5>
+                <div class="bg-light p-3 rounded">
+                    {{ internship.requirements|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Apply for this Internship</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-success w-100">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: internee-project
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn internee_project.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: DJANGO_SETTINGS_MODULE
+        value: internee_project.settings
